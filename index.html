@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breadroll Bakery | Freshly Baked Goods in Pretoria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6b5230;
+            --primary-light: #8b6f47;
+            --primary-dark: #4a3820;
+            --cream: #f9f5f0;
+            --cream-dark: #f0e8dd;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--cream);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('img/WhatsApp%20Image%202026-02-12%20at%2011.17.30.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .hero-logo {
+            width: 280px;
+            height: 280px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 20px auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Team Section */
+        .team {
+            background-color: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: var(--cream);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .team-role {
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .team-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: var(--cream);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--cream-dark);
+        }
+
+        .pricing-header i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .pricing-list {
+            list-style: none;
+        }
+
+        .pricing-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--cream-dark);
+            color: var(--text-light);
+        }
+
+        .pricing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-list li span:last-child {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: var(--cream);
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .contact .section-title h2 {
+            color: var(--white);
+        }
+
+        .contact .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .contact .divider {
+            background-color: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-item-text p,
+        .contact-item-text a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .contact-item-text a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .contact-map {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        footer a {
+            color: var(--white);
+        }
+
+        footer .credits {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        footer .credits a {
+            color: #f9f5f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        footer .credits a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .contact-map {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-logo {
+                width: 200px;
+                height: 200px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="img/logo.jpeg" alt="Logo" class="nav-logo-img">
+                Breadroll Bakery
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="img/logo.jpeg" alt="Breadroll Bakery Logo" class="hero-logo" style="border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <h1>Welcome to Breadroll Bakery</h1>
+            <p class="hero-tagline">Freshly baked goods made with love in Pretoria</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/27760693699" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Order Now
+                </a>
+                <a href="#gallery" class="btn btn-secondary">
+                    <i class="fas fa-images"></i> View Our Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <div class="divider"></div>
+                <p>Discover the heart and soul behind every loaf</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.25.jpeg" alt="Breadroll Bakery Products">
+                </div>
+                <div class="about-text">
+                    <h3>Baking Happiness, One Loaf at a Time</h3>
+                    <p>Welcome to Breadroll Bakery, your local artisan bakery in Mamelodi West, Pretoria. We take pride in crafting delicious baked goods that bring joy to our community.</p>
+                    <p>Every item we bake is made with the finest ingredients and a passion for quality. From traditional breads to pastries and custom orders, we pour our heart into every creation.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fresh Daily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Quality Ingredients</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom Orders</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Curbside Pickup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Creations</h2>
+                <div class="divider"></div>
+                <p>Browse through our delicious selection of freshly baked goods</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.26.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.27.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.27%20(1).jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.28.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.28%20(1).jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.29.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.30.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.31.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.32.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.33.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.33%20(1).jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.34.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.35.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.36.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.36%20(1).jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.37.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.38.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div>
+                <!-- <div class="gallery-item">
+                    <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.39.jpeg" alt="Bakery Product">
+                    <div class="gallery-overlay"><span>Fresh from the oven</span></div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Team</h2>
+                <div class="divider"></div>
+                <p>Meet the talented people behind our delicious baked goods</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.25.jpeg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h3>Head Baker</h3>
+                        <p class="team-role">Master of Breads</p>
+                        <p class="team-desc">Bringing years of experience and passion to every loaf we bake.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.26.jpeg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h3>Pastry Chef</h3>
+                        <p class="team-role">Cake Artist</p>
+                        <p class="team-desc">Creating beautiful custom cakes and pastries for all occasions.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="img/WhatsApp%20Image%202026-02-12%20at%2011.17.27.jpeg" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <h3>Assistant Baker</h3>
+                        <p class="team-role">Rising Star</p>
+                        <p class="team-desc">Dedicated to perfecting recipes and delighting our customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Pricing</h2>
+                <div class="divider"></div>
+                <p>Quality baked goods at affordable prices</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <i class="fas fa-bread-slice"></i>
+                        <h3>Breads</h3>
+                    </div>
+                    <ul class="pricing-list">
+                        <li><span>White Bread</span><span>R25</span></li>
+                        <li><span>Brown Bread</span><span>R28</span></li>
+                        <li><span>Whole Wheat</span><span>R32</span></li>
+                        <li><span>Seed Loaf</span><span>R38</span></li>
+                        <li><span>Baguette</span><span>R22</span></li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Popular</div>
+                    <div class="pricing-header">
+                        <i class="fas fa-birthday-cake"></i>
+                        <h3>Cakes</h3>
+                    </div>
+                    <ul class="pricing-list">
+                        <li><span>Cupcakes (6 pack)</span><span>R60</span></li>
+                        <li><span>Small Cake</span><span>R150</span></li>
+                        <li><span>Medium Cake</span><span>R280</span></li>
+                        <li><span>Large Cake</span><span>R450</span></li>
+                        <li><span>Custom Cake</span><span>From R350</span></li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <i class="fas fa-cookie"></i>
+                        <h3>Pastries & Treats</h3>
+                    </div>
+                    <ul class="pricing-list">
+                        <li><span>Scones (4 pack)</span><span>R35</span></li>
+                        <li><span>Muffins (6 pack)</span><span>R48</span></li>
+                        <li><span>Croissants (2 pack)</span><span>R30</span></li>
+                        <li><span>Cookies (dozen)</span><span>R55</span></li>
+                        <li><span>Doughnuts (6 pack)</span><span>R45</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pricing-note">* Prices may vary. Contact us for bulk orders and special requests.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <div class="divider"></div>
+                <p>We offer a variety of services to meet your baking needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>Fresh Breads</h3>
+                    <p>Artisan breads baked fresh daily using traditional recipes and quality ingredients.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Custom Cakes</h3>
+                    <p>Beautiful custom cakes for birthdays, weddings, and special occasions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3>Pastries & Treats</h3>
+                    <p>Delicious pastries, cookies, and sweet treats for any craving.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Curbside Pickup</h3>
+                    <p>Convenient curbside pickup available. Order ahead and we'll have it ready!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <div class="divider"></div>
+                <p>We'd love to hear from you! Contact us for orders or inquiries</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-item-text">
+                            <h4>Visit Us</h4>
+                            <p>42 Nkwane Street, Mamelodi West A5<br>Pretoria, South Africa, 0122</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="contact-item-text">
+                            <h4>Call Us</h4>
+                            <a href="tel:+27760693699">076 069 3699</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-item-text">
+                            <h4>Email Us</h4>
+                            <a href="mailto:breadrollbakerysa@gmail.com">breadrollbakerysa@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="contact-item-text">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/27760693699" target="_blank">+27 76 069 3699</a>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/breadrollbakery" class="social-link" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/27760693699" class="social-link" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:breadrollbakerysa@gmail.com" class="social-link" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.8!2d28.3!3d-25.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQyJzAwLjAiUyAyOMKwMTgnMDAuMCJF!5e0!3m2!1sen!2sza!4v1234567890" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Breadroll Bakery Location">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/27760693699?text=Hi%20Breadroll%20Bakery!%20I'd%20like%20to%20place%20an%20order." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Breadroll Bakery. All rights reserved.</p>
+        <p>42 Nkwane Street, Mamelodi West A5, Pretoria, South Africa</p>
+        <p class="credits">Designed by <a href="https://mplai.co.za" target="_blank">MPL AI</a></p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = '#ffffff';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.backgroundColor = '#ffffff';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
